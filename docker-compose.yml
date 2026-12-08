@@ -70,9 +70,24 @@ services:
     depends_on:
       server:
         condition: service_healthy
-    ports:
-      - "${WEB_BIND_ADDRESS:-0.0.0.0}:${WEB_HOST_PORT:-5173}:80"
+    expose:
+      - "80"
     mem_limit: 192m
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    mem_limit: 128m
 
   mobile-coffee:
     build:
@@ -127,3 +142,5 @@ services:
 
 volumes:
   mooncoffee_mysql:
+  caddy_data:
+  caddy_config:

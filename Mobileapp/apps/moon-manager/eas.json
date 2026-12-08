@@ -3,9 +3,8 @@
     "preview": {
       "distribution": "internal",
       "env": {
-        "MOON_API_URL": "http://192.168.1.98:8080",
-        "MOON_CUSTOMER_URL": "http://192.168.1.98:5173",
-        "MOON_LOCAL_HTTP": "1"
+        "MOON_API_URL": "https://mooncoffee.duckdns.org",
+        "MOON_CUSTOMER_URL": "https://mooncoffee.duckdns.org"
       },
       "android": {
         "buildType": "apk"
