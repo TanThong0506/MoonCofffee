@@ -2,6 +2,7 @@ import ActionNotice from '../../../../components/ActionNotice';
 import StaffAreaGrid, { StaffActivityBack } from '../shared/StaffAreaGrid';
 import useStaffAreas from '../shared/useStaffAreas';
 import TablePlan from '../../../../components/TablePlan';
+import TableQrDialog from '../../../../components/TableQrDialog';
 import { formatVND as formatMoneyVnd } from '../../../../utils/money';
 import LoadingState from '../../../../components/LoadingState';
 import { StaffVoucherPicker } from '../../../../components/VoucherPickerButton';
@@ -13,7 +14,7 @@ import StaffActivityHeader from '../../../../components/StaffActivityHeader';
 import StaffActivityTabs from '../shared/StaffActivityTabs';
 import StaffActivityNotifications from '../shared/StaffActivityNotifications';
 import StaffPayPalQrModal from '.././shared/StaffPayPalQrModal';
-import { Coffee, CheckCircle2, Trash2, RefreshCw, AlertTriangle, BellRing, X, Search, Loader2, UserCheck, UserPlus, Tag, Edit3, CalendarClock, Lock, Wifi, WifiOff, Package } from 'lucide-react';
+import { Coffee, CheckCircle2, Trash2, RefreshCw, AlertTriangle, BellRing, X, Search, Loader2, UserCheck, UserPlus, Tag, Edit3, CalendarClock, Lock, Wifi, WifiOff, Package, QrCode } from 'lucide-react';
 import { formatDateTimeShort, formatDateFullShort } from './waiterUtils';
 import { isPaidStatus } from '../../../../api/paymentStatus';
 import { earlyCheckInNote, getBookingCheckInState, useBookingCheckInClock } from '../shared/useBookingCheckInClock';
@@ -26,6 +27,7 @@ export default function WaiterActivityView({state}) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [mobileBillTableId, setMobileBillTableId] = React.useState(null);
   const [editingOrderItem, setEditingOrderItem] = React.useState(null);
+  const [qrTable, setQrTable] = React.useState(null);
   const showMobileBill = selectedTable != null && mobileBillTableId === selectedTable.id;
   const switchMobilePanel = (showBill) => {
     setMobileBillTableId(showBill ? selectedTable.id : null);
@@ -90,6 +92,7 @@ export default function WaiterActivityView({state}) {
         { id: 'takeaway', title: 'Mang về', icon: Package, count: activeTakeawayCount },
       ]} />
       <StaffPayPalQrModal flow={staffPayment} allowCashSwitch={false} />
+      {qrTable && <TableQrDialog table={qrTable} onClose={() => setQrTable(null)} />}
 
       {/* SLOT 1: TOAST THÔNG BÁO NHANH */}
       <div id="waiter-toast-slot">
@@ -325,13 +328,14 @@ export default function WaiterActivityView({state}) {
                     const awaitingCount = table.items?.filter((item) => item.status === 'AWAITING_CONFIRMATION').length || 0;
 
                     return (
-                      <button type="button" key={table.id} aria-pressed={isSelected}
+                      <div key={table.id} className="relative min-w-0">
+                      <button type="button" aria-pressed={isSelected}
                         onClick={() => {
                           clearMenuCategory();
                           handleSelectTable(table);
                           if (window.matchMedia('(max-width: 1023px)').matches) window.scrollTo({ top: 0 });
                         }}
-                        className={`flex min-h-24 min-w-0 flex-col gap-2 rounded-xl border p-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#946437] ${isSelected ? 'ring-2 ring-emerald-500/40' : ''} ${cardStyle}`}>
+                        className={`flex min-h-24 w-full min-w-0 flex-col gap-2 rounded-xl border p-2.5 pr-12 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#946437] ${isSelected ? 'ring-2 ring-emerald-500/40' : ''} ${cardStyle}`}>
                         <span className="flex items-center gap-2">
                           <TablePlan className="table-plan--compact shrink-0" />
                           <span className="min-w-0">
@@ -349,6 +353,12 @@ export default function WaiterActivityView({state}) {
                           <span className="text-[11px] text-indigo-700">Lịch {formatDateTimeShort(table.bookingInfo.bookingTime)}</span>
                         )}
                       </button>
+                      <button type="button" aria-label={`Xem mã QR gọi món bàn ${table.name}`}
+                        title="Mã QR gọi món" onClick={() => setQrTable({ id: table.id, tableName: table.name })}
+                        className="absolute right-2 top-2 grid size-8 place-items-center rounded-lg border border-current/20 bg-white/80 text-[#87532e] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#946437]">
+                        <QrCode size={16} aria-hidden="true" />
+                      </button>
+                      </div>
                     );
                   })}
                 </div>

@@ -77,6 +77,24 @@
   border-radius: inherit;
 }
 
+.activity-table-card-link--qr { padding-right: 3rem; }
+
+.activity-table-qr {
+  position: absolute;
+  top: .45rem;
+  right: .45rem;
+  display: grid;
+  width: 2.1rem;
+  height: 2.1rem;
+  place-items: center;
+  border: 1px solid var(--workspace-edge, #e2d1bb);
+  border-radius: .55rem;
+  color: var(--workspace-bronze, #87532e);
+}
+.activity-table-card { position: relative; }
+.activity-table-qr:hover { background: var(--workspace-sand, #f2e7d6); }
+.activity-table-qr:focus-visible { outline: 2px solid #916342; outline-offset: 2px; }
+
 .activity-area-link:hover,
 .activity-table-card:hover { border-color: var(--workspace-edge-strong, #cbb49a); }
 

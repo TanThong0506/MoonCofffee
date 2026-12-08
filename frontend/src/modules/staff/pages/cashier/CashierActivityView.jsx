@@ -1,6 +1,7 @@
 import ActionNotice from '../../../../components/ActionNotice';
 import ReceiptImageField from '../../../../components/ReceiptImageField';
 import TablePlan from '../../../../components/TablePlan';
+import TableQrDialog from '../../../../components/TableQrDialog';
 import { formatVND as formatMoneyVnd } from '../../../../utils/money';
 import LoadingState from '../../../../components/LoadingState';
 import StaffTakeawayView from '../shared/StaffTakeawayView';
@@ -15,6 +16,8 @@ import { CashVoucherRows } from '../../../../components/CashVoucherReceipt';
 import StaffActivityHeader from '../../../../components/StaffActivityHeader';
 import StaffActivityTabs from '../shared/StaffActivityTabs';
 import StaffActivityNotifications from '../shared/StaffActivityNotifications';
+import StaffAreaGrid, { StaffActivityBack } from '../shared/StaffAreaGrid';
+import useStaffAreas from '../shared/useStaffAreas';
 import StaffPayPalQrModal from '.././shared/StaffPayPalQrModal';
 import StaffCreateOrderModal from '.././shared/StaffCreateOrderModal';
 import QuickCreateCustomer from '../shared/QuickCreateCustomer';
@@ -46,6 +49,9 @@ export default function CashierActivityView({state}) {
   const { payableBills, cashierId, currentUserRole, cashierClockedIn, cashierShiftLoading, activeArea, setActiveArea, tableStatusFilter, setTableStatusFilter, selectedTable, selectedTableRef, orderDetails, officialInvoice, loading, orderLoading, actionLoading, createOrderMode, setCreateOrderMode, customerIdentifier, setCustomerIdentifier, showPrintModal, setShowPrintModal, showTakeawayModal, setShowTakeawayModal, takeawayOrders, takeawayLoading, takeawayError, showHistoryModal, setShowHistoryModal, showShiftModal, setShowShiftModal, revenueSummary, shiftLoading, showCashVoucherModal, setShowCashVoucherModal, cashVoucherTab, setCashVoucherTab, voucherFormType, setVoucherFormType, payoutAmount, setPayoutAmount, payoutReason, setPayoutReason, voucherNote, setVoucherNote, payoutFile, setPayoutFile, cashVouchersList, cashVouchersLoading, cashVouchersError, voucherStatusFilter, setVoucherStatusFilter, voucherTypeFilter, setVoucherTypeFilter, showBookingModal, setShowBookingModal, bookings, bookingLoading, bookingError, bookingFilter, setBookingFilter, bookingDateFilter, setBookingDateFilter, bookingTableOverrides, setBookingTableOverrides, notifications, showNotificationMenu, setShowNotificationMenu, notifMenuRef, toast, showToast, hasCashierPrivilege, canViewCashVouchers, canCreateCashVouchers, fetchTakeawayOrders, fetchBookings, fetchCashVouchers, fetchAreas, fetchTableOrderDetails, handleSelectTable, handleConfirmNotification, handleClearAllNotifications, sessionBills, unpaidBill, orderItems, validItemsForBill, unservedCount, handleApplyVoucher, handleAssignCustomerToTable, handleCheckout, handlePreviewInvoice, handleOpenTakeawayModal, handleOpenShiftModal, handleOpenCashVoucherModal, handleCreateCashVoucher, handleOpenBookingModal, handleBookingAction, renderItemStatusBadge, renderToppingsLine, safeAreas, allTables, emptyTables, areaFilteredTables, displayedTables, billingCount, occupiedCount, reservedCount, emptyCount, hasUnpaidBills, isOrderPaid, sessionTotalAmount, paidAmount, unpaidAmount, activeBookingInfo, unreadCount, pendingBookingsCount, filteredBookings, staffPayment } = state;
   const [openCashVoucherId, setOpenCashVoucherId] = useState(null);
   const [editingOrderItem, setEditingOrderItem] = useState(null);
+  const [qrTable, setQrTable] = useState(null);
+  const { areas: publicAreas } = useStaffAreas();
+  const publicAreaImages = new Map(publicAreas.map((area) => [area.name, area.imageUrl]));
   const openCashVoucher = cashVouchersList.find((voucher) => voucher.id === openCashVoucherId);
   const paymentBusy = actionLoading || staffPayment.busy;
   const bookingActionsAllowed = currentUserRole !== 'CASHIER' || cashierClockedIn;
@@ -101,6 +107,7 @@ export default function CashierActivityView({state}) {
           : []),
       ]} />
       <StaffPayPalQrModal flow={staffPayment} />
+      {qrTable && <TableQrDialog table={qrTable} onClose={() => setQrTable(null)} />}
       {editingOrderItem && (
         <StaffOrderItemEditDialog
           item={editingOrderItem.item}
@@ -151,37 +158,25 @@ export default function CashierActivityView({state}) {
         onInvoice={hasCashierPrivilege ? handlePreviewInvoice : undefined} /> : (
         <main className="mx-auto grid w-full max-w-[100rem] content-start items-stretch gap-3 p-3 sm:px-5 lg:h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(0,3fr)_minmax(20rem,2fr)] lg:grid-rows-[auto_minmax(0,1fr)]">
         <div className={`min-w-0 rounded-2xl border border-[#e6d6c1] bg-white p-3 sm:p-4 lg:flex lg:min-h-0 lg:flex-col ${selectedTable ? 'hidden' : ''}`}>
+          {activeArea === 'ALL' && !selectedTable && safeAreas.length > 0 && (
+            <section aria-label="Khu vực phục vụ" className="mb-4 space-y-3">
+              <h2 className="px-1 text-lg font-bold text-[#38271b]">Khu vực</h2>
+              <StaffAreaGrid areas={safeAreas.map((area, idx) => ({
+                key: area?.name || `area-${idx}`,
+                name: area?.name || `Khu vực ${idx + 1}`,
+                imageUrl: publicAreaImages.get(area?.name),
+              }))} onSelect={setActiveArea} />
+            </section>
+          )}
           {/* HÀNG 2: KHU VỰC BÀN & LỌC NHANH TRẠNG THÁI */}
           <div className="mb-3 flex min-w-0 shrink-0 flex-wrap items-center justify-between gap-1.5">
             <div className="flex min-w-0 max-w-full items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
-              <button
-                onClick={() => setActiveArea('ALL')}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap ${
-                  activeArea === 'ALL'
-                    ? 'bg-emerald-600 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                }`}
-              >
-                <span>Tất cả ({allTables.length})</span>
-              </button>
-              {safeAreas.map((area, idx) => {
-                const areaTitle = area?.name || `Khu ${idx + 1}`;
-                return (
-                  <button
-                    key={area?.id || idx}
-                    onClick={() => setActiveArea(areaTitle)}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap ${
-                      activeArea === areaTitle
-                        ? 'bg-emerald-600 text-white shadow-xs'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
-                  >
-                    <span>
-                      {areaTitle} ({area?.tables?.length || 0})
-                    </span>
-                  </button>
-                );
-              })}
+              {activeArea !== 'ALL' ? (
+                <>
+                  <StaffActivityBack label="Về danh sách khu vực" onClick={() => setActiveArea('ALL')} />
+                  <strong className="px-2 text-sm text-[#513620]">{activeArea}</strong>
+                </>
+              ) : <strong className="px-2 text-sm text-[#513620]">Chọn khu vực</strong>}
             </div>
 
             <div className="flex min-w-0 max-w-full items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
@@ -231,7 +226,9 @@ export default function CashierActivityView({state}) {
 
           {/* LƯỚI SƠ ĐỒ BÀN */}
           <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-width:none]">
-            {loading && safeAreas.length === 0 ? (
+            {activeArea === 'ALL' ? (
+              <p className="flex min-h-24 items-center justify-center text-sm text-slate-500">Chọn khu vực để xem sơ đồ bàn.</p>
+            ) : loading && safeAreas.length === 0 ? (
               <LoadingState tone="cashier" variant="cards" message="Đang tải danh sách bàn…" className="p-4 sm:p-5" />
             ) : displayedTables.length === 0 ? (
               <div className="h-full flex items-center justify-center text-slate-400 text-xs">
@@ -297,6 +294,14 @@ export default function CashierActivityView({state}) {
                           : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
                       }`}
                     >
+                      <button type="button" aria-label={`Xem mã QR gọi món bàn ${tableTitle}`}
+                        title="Mã QR gọi món" onClick={(event) => {
+                          event.stopPropagation();
+                          setQrTable({ id: table.id, tableName: tableTitle });
+                        }} onKeyDown={(event) => event.stopPropagation()}
+                        className="absolute right-2 top-2 z-10 grid size-8 place-items-center rounded-lg border border-[#e6d6c1] bg-white/90 text-[#87532e] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#946437]">
+                        <QrCode size={16} aria-hidden="true" />
+                      </button>
                       <div className="flex flex-wrap items-center justify-between gap-1">
                         <span className="text-base font-black truncate">
                           <TablePlan className="table-plan--compact mr-2" /> {tableTitle}

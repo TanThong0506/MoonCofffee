@@ -1,9 +1,13 @@
+import { useState } from 'react';
+import { QrCode } from 'lucide-react';
 import TablePlan from '../../../../components/TablePlan';
+import TableQrDialog from '../../../../components/TableQrDialog';
 import LoadingState from '../../../../components/LoadingState';
 import AdminAreaOverview from './AdminAreaOverview';
 import { formatVND, formatTime, TABLE_STATUS_LABEL } from './adminActivityUtils';
 
 export default function AdminTableMap({ state }) {
+  const [qrTable, setQrTable] = useState(null);
   const {
     activeTab, tableMap, selectedAreaName, setSelectedAreaName, loadErrors, loading,
     getBookingsForTable, areaMergedTables, openTablePaymentConfirm, handleCardClick, pendingCalls,
@@ -16,6 +20,7 @@ export default function AdminTableMap({ state }) {
 
   return (
     <section aria-label={`Bàn trong khu vực ${selectedAreaName}`} className="space-y-2">
+      {qrTable && <TableQrDialog table={qrTable} onClose={() => setQrTable(null)} />}
       {loadErrors.map && <p role="alert" className="px-1 text-sm text-amber-300">{loadErrors.map}</p>}
       {loading && !areaMergedTables.length ? (
         <LoadingState tone="dark" variant="cards" message="Đang tải sơ đồ bàn…" className="p-3" />
@@ -36,7 +41,7 @@ export default function AdminTableMap({ state }) {
             ].filter(Boolean);
             return (
               <li key={table.id} className="activity-table-card">
-                <button type="button" className="activity-table-card-link" onClick={() => handleCardClick(table)}>
+                <button type="button" className="activity-table-card-link activity-table-card-link--qr" onClick={() => handleCardClick(table)}>
                   <span className="flex min-w-0 items-center gap-2">
                     <TablePlan className="table-plan--compact shrink-0" />
                     <span className="min-w-0">
@@ -47,6 +52,10 @@ export default function AdminTableMap({ state }) {
                     </span>
                   </span>
                   {details.length > 0 && <span className="activity-table-details">{details.join(' · ')}</span>}
+                </button>
+                <button type="button" className="activity-table-qr" aria-label={`Xem mã QR gọi món bàn ${table.tableName}`}
+                  title="Mã QR gọi món" onClick={() => setQrTable({ id: table.id, tableName: table.tableName })}>
+                  <QrCode size={17} aria-hidden="true" />
                 </button>
                 {canCollect && <button type="button" onClick={() => openTablePaymentConfirm(table, 'CASH')}
                   className="activity-table-collect">
