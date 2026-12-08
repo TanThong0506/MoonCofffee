@@ -1,0 +1,335 @@
+@layer theme, base, components, utilities;
+
+@layer base {
+  .workspace-theme, .workspace-theme * { border-color: var(--workspace-edge); }
+}
+
+.workspace-theme {
+  --workspace-canvas: #f8f2e8;
+  --workspace-paper: #fffcf7;
+  --workspace-sand: #f2e7d6;
+  --workspace-hover: #ebdcc6;
+  --workspace-edge: #e2d1bb;
+  --workspace-edge-strong: #cbb49a;
+  --workspace-ink: #2b1d16;
+  --workspace-muted: #6d574a;
+  --workspace-bronze: #87532e;
+
+  --color-slate-50: var(--workspace-canvas);
+  --color-slate-100: #f5ebdc;
+  --color-slate-200: var(--workspace-edge);
+  --color-slate-300: var(--workspace-edge-strong);
+  --color-slate-400: #786254;
+  --color-slate-500: #756052;
+  --color-slate-600: var(--workspace-muted);
+  --color-slate-700: #5d4537;
+  --color-slate-800: #493429;
+  --color-slate-900: #39271e;
+  --color-slate-950: var(--workspace-ink);
+  --color-black: #302017;
+  --color-amber-50: #fcf3e4;
+  --color-amber-100: #f7e7c8;
+  --color-amber-200: #ebd3aa;
+  --color-amber-300: #e2c18b;
+  --color-amber-400: #d7b178;
+  --color-amber-500: #cca367;
+  --color-amber-600: #b58752;
+  --color-amber-700: #956035;
+  --color-amber-800: #764924;
+  --color-amber-900: #583619;
+  --color-orange-500: #c9955d;
+  --color-orange-600: #b8824b;
+  color-scheme: light;
+}
+
+.workspace-shell {
+  min-height: 100dvh;
+  color: var(--workspace-ink);
+  background: var(--workspace-canvas);
+}
+
+/* Older screens share these slate utilities for panels, fields and overlays.
+   Resolve each paint property in the workspace only, including portal dialogs. */
+:where(.workspace-theme, .workspace-theme *) {
+  &:is(.bg-\[\#0B0F19\], .bg-\[\#0B1120\], .bg-\[\#F8FAFC\]) {
+    background-color: var(--workspace-canvas);
+  }
+
+  &:is(.bg-white, .bg-slate-900, [class^='bg-slate-900/'], [class*=' bg-slate-900/']) {
+    background-color: var(--workspace-paper);
+    --workspace-on-accent: var(--workspace-ink);
+  }
+
+  &:is(.bg-slate-950, [class^='bg-slate-950/'], [class*=' bg-slate-950/']) {
+    background-color: #faf4e9;
+    --workspace-on-accent: var(--workspace-ink);
+  }
+
+  &.fixed.inset-0:is(.bg-slate-900\/40, .bg-slate-900\/50, .bg-slate-900\/60) {
+    background-color: rgb(43 29 22 / .49);
+  }
+
+  &:is(.bg-slate-700, .bg-slate-800, [class^='bg-slate-800/'], [class*=' bg-slate-800/'],
+        [class^='bg-slate-700/'], [class*=' bg-slate-700/']) {
+    background-color: var(--workspace-sand);
+    --workspace-on-accent: var(--workspace-ink);
+  }
+
+  &:is(.border-slate-800, .border-slate-900, [class^='border-slate-800/'], [class*=' border-slate-800/'],
+        .border-slate-700, [class^='border-slate-700/'], [class*=' border-slate-700/']) {
+    border-color: var(--workspace-edge);
+  }
+
+  &:is(.border-slate-600, .border-slate-500) {
+    border-color: var(--workspace-edge-strong);
+  }
+
+  &:is(.divide-slate-800, [class^='divide-slate-800/'], [class*=' divide-slate-800/']) > :not(:last-child) {
+    border-color: var(--workspace-edge);
+  }
+
+  &:is(.text-slate-100, .text-slate-200) { color: var(--workspace-ink); }
+  &.text-slate-300 { color: var(--workspace-muted); }
+  &:is(.text-white, .text-white\/80) { color: var(--workspace-on-accent, var(--workspace-ink)); }
+
+  &:is(.from-slate-900, .from-slate-950) { --tw-gradient-from: var(--workspace-paper); }
+  &.via-slate-950 { --tw-gradient-via: var(--workspace-paper); }
+  &.from-emerald-950\/40 { --tw-gradient-from: #e8f1e8; }
+  &.from-rose-950\/30 { --tw-gradient-from: #faeeee; }
+  &:is(.to-slate-900, .to-slate-800, .to-slate-950, .to-slate-950\/50, .to-slate-900\/50) {
+    --tw-gradient-to: var(--workspace-sand);
+  }
+
+  &:is(.text-amber-200, .text-amber-300, .text-amber-400, .text-amber-500, .text-amber-600) {
+    color: var(--workspace-bronze);
+  }
+
+  &:is(.text-emerald-200, .text-emerald-300, .text-emerald-400, .text-emerald-500,
+        .text-green-300, .text-green-400, .text-teal-300, .text-teal-400) { color: #14634e; }
+  &:is(.text-red-300, .text-red-400, .text-red-500, .text-rose-200, .text-rose-300,
+        .text-rose-400, .text-rose-500, .text-pink-300, .text-pink-400) { color: #a63150; }
+  &:is(.text-blue-200, .text-blue-300, .text-blue-400, .text-blue-500,
+        .text-sky-200, .text-sky-300, .text-sky-400, .text-cyan-300, .text-cyan-400) { color: #225a79; }
+  &:is(.text-indigo-200, .text-indigo-300, .text-indigo-400, .text-purple-200,
+        .text-purple-300, .text-purple-400, .text-violet-300, .text-violet-400) { color: #654e89; }
+  &:is(.text-orange-200, .text-orange-300, .text-orange-400, .text-orange-500, .text-orange-600,
+        .text-yellow-300, .text-yellow-400) { color: #875023; }
+
+  &.bg-blue-600.text-white { background-color: #366985; }
+  &.bg-indigo-600.text-white { background-color: #5d5388; }
+
+  &:is(.bg-emerald-950\/15, .bg-emerald-950\/20, .bg-emerald-950\/30) { background-color: #e7f1e9; }
+  &:is(.bg-rose-950\/20, .bg-rose-950\/30, .bg-rose-950\/50, .bg-rose-950\/70) { background-color: #fae8e8; }
+  &.bg-emerald-950\/95 { background-color: #e7f1e9; color: #14634e; }
+  &.bg-rose-950\/95 { background-color: #fae8e8; color: #a63150; }
+  &:is(.bg-blue-950\/30, .bg-blue-950\/40, .bg-blue-950\/50, .bg-sky-950\/30, .bg-cyan-950\/40) { background-color: #e7eff2; }
+  &:is(.bg-indigo-950\/30, .bg-purple-950\/30, .bg-purple-950\/40, .bg-purple-950\/50, .bg-violet-950\/40) { background-color: #eee8f5; }
+  &:is(.bg-amber-950\/30, .bg-amber-950\/40, .bg-amber-950\/50, .bg-orange-950\/30,
+        .bg-yellow-950\/30, .bg-orange-950, .bg-indigo-950) { background-color: #f7e9d3; }
+
+  &:is(.bg-emerald-500, .bg-emerald-600, .bg-emerald-700, .bg-emerald-800, .bg-emerald-900, .bg-green-600,
+        .bg-rose-500, .bg-rose-600, .bg-rose-700, .bg-red-500, .bg-red-600, .bg-red-700,
+        .bg-blue-500, .bg-blue-600, .bg-blue-700, .bg-blue-900, .bg-sky-600, .bg-indigo-500, .bg-indigo-600,
+        .bg-indigo-700, .bg-purple-500, .bg-purple-600, .bg-violet-600, .bg-teal-600) {
+    --workspace-on-accent: #fff;
+  }
+
+  &.\[color-scheme\:dark\] { color-scheme: light; }
+  &.shadow-xl { --tw-shadow: 0 10px 28px rgb(76 50 37 / .1); }
+  &.shadow-2xl { --tw-shadow: 0 18px 40px rgb(76 50 37 / .15); }
+  &:is(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--workspace-bronze);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    &:is(.hover\:bg-slate-700, .hover\:bg-slate-800, .hover\:bg-slate-900, .hover\:bg-slate-950,
+          [class^='hover:bg-slate-700/'], [class*=' hover:bg-slate-700/'],
+          [class^='hover:bg-slate-800/'], [class*=' hover:bg-slate-800/'],
+          [class^='hover:bg-slate-900/'], [class*=' hover:bg-slate-900/']):hover {
+      background-color: var(--workspace-hover);
+    }
+
+    &:is(.hover\:text-slate-100, .hover\:text-slate-200, .hover\:text-slate-300, .hover\:text-white):hover {
+      color: var(--workspace-on-accent, var(--workspace-ink));
+    }
+
+    &:is(.hover\:border-slate-700, .hover\:border-slate-600, [class*=' hover:border-slate-700/']):hover {
+      border-color: var(--workspace-edge-strong);
+    }
+
+    &:is(.hover\:text-amber-300, .hover\:text-amber-400, .hover\:text-amber-500):hover { color: #663a20; }
+    &:is(.hover\:text-rose-300, .hover\:text-rose-400, .hover\:text-rose-500):hover { color: #952841; }
+    &:is(.hover\:text-blue-400, .hover\:text-sky-400):hover { color: #1d4e6d; }
+    &:is(.hover\:bg-blue-600, .hover\:bg-blue-700).text-white:hover { background-color: #285674; }
+    &:is(.hover\:bg-indigo-600, .hover\:bg-indigo-700).text-white:hover { background-color: #4c4274; }
+    &:is(.hover\:bg-indigo-900, .hover\:bg-orange-900):hover { background-color: var(--workspace-hover); }
+  }
+}
+
+.workspace-theme dialog::backdrop { background-color: rgb(43 29 22 / .49); }
+.workspace-theme .workspace-drawer { background-color: #f4e9d8; }
+.workspace-theme .workspace-drawer-backdrop { background-color: rgb(43 29 22 / .43); }
+.workspace-theme .workspace-drawer nav .bg-amber-500 { background-color: #e8c995; }
+.workspace-theme .workspace-drawer nav .bg-slate-950 { background-color: var(--workspace-bronze); }
+.workspace-theme .workspace-login {
+  background: radial-gradient(ellipse at 78% 15%, #eedac0, transparent 55%), var(--workspace-canvas);
+}
+.workspace-theme .workspace-login-card {
+  background: var(--workspace-paper);
+  box-shadow: 0 20px 58px rgb(76 50 37 / .12);
+}
+
+.workspace-login-field {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: .65rem;
+  padding-inline: .8rem .25rem;
+  border: 1px solid var(--workspace-edge);
+  border-radius: .75rem;
+  background: var(--workspace-canvas);
+  color: var(--workspace-muted);
+}
+
+.workspace-login-field > svg { flex-shrink: 0; }
+.workspace-login-field:focus-within { border-color: var(--workspace-bronze); }
+.workspace-login-field:has([aria-invalid="true"]) { border-color: #a53c41; }
+
+.workspace-theme .workspace-login-field input {
+  width: 100%;
+  min-width: 0;
+  align-self: stretch;
+  background: transparent;
+  color: var(--workspace-ink);
+  font-size: 1rem;
+  outline: none;
+}
+
+.workspace-login-field input::placeholder { color: #78665a; }
+.workspace-login-field button {
+  display: grid;
+  flex: 0 0 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: .55rem;
+  cursor: pointer;
+}
+
+.workspace-login-field button:hover { background: var(--workspace-sand); }
+.workspace-login-link {
+  color: var(--workspace-bronze);
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.workspace-login-link:hover { text-decoration: underline; }
+
+.workspace-login-submit {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  border-radius: .75rem;
+  background: #5a3725;
+  color: #fff9f0;
+  font-weight: 700;
+  transition: background-color .16s ease;
+  cursor: pointer;
+}
+
+.workspace-login-submit:hover { background: #704932; }
+.workspace-login-submit:disabled { opacity: .68; cursor: wait; }
+
+.workspace-account-role-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--workspace-edge);
+  border-radius: .85rem;
+  padding: .3rem;
+  background: var(--workspace-paper);
+  color: var(--workspace-ink);
+  box-shadow: 0 10px 24px rgb(76 50 37 / .15);
+}
+
+.workspace-account-role-menu button {
+  display: flex;
+  width: 100%;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .4rem .65rem;
+  border-radius: .6rem;
+  font-size: .875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.workspace-account-role-menu button:is(:hover, [aria-checked="true"]) {
+  background: var(--workspace-sand);
+  color: var(--workspace-bronze);
+}
+
+.workspace-account-role-menu button:focus-visible { outline-offset: -2px; }
+
+.schedule-filter-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem 1.25rem;
+  border: 1px solid var(--workspace-edge, #e2d1bb);
+  border-radius: .75rem;
+  background: var(--workspace-canvas, #f8f2e8);
+  color: var(--workspace-muted, #6d574a);
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+@media (hover: hover) {
+  .schedule-filter-button[aria-pressed="false"]:hover {
+    background: var(--workspace-sand, #f2e7d6);
+  }
+}
+
+.schedule-filter-approved[aria-pressed="true"] {
+  border-color: #87b59e;
+  background: #bddfcf;
+  color: #103e31;
+}
+
+.schedule-filter-pending[aria-pressed="true"] {
+  border-color: #cc9f57;
+  background: #efd29b;
+  color: #503114;
+}
+
+.workspace-theme .workspace-brand-panel {
+  color: var(--workspace-ink);
+  background: linear-gradient(112deg, #f6e8d2, #ecd0a7);
+  box-shadow: 0 10px 25px rgb(76 50 37 / .1);
+}
+.workspace-theme .workspace-brand-panel :is(.text-emerald-50, .text-emerald-100, .text-emerald-200) {
+  color: var(--workspace-muted);
+}
+.workspace-theme .workspace-brand-panel :is(.bg-black\/15, .bg-black\/20, .bg-white\/10, .bg-white\/20) {
+  background-color: rgb(255 252 247 / .57);
+}
+.workspace-theme .workspace-brand-panel :is(.border-white\/10, .border-white\/15, .border-white\/20,
+                                             .border-white\/30, .border-white\/40, .border-emerald-600) {
+  border-color: var(--workspace-edge-strong);
+}
+.workspace-theme .workspace-brand-panel .workspace-shift-select {
+  background: var(--workspace-paper);
+  border-color: var(--workspace-edge-strong);
+}
+
+.workspace-theme .recharts-cartesian-grid :is(line, path) { stroke: var(--workspace-edge); }
+.workspace-theme .recharts-cartesian-axis-tick text { fill: var(--workspace-muted); }

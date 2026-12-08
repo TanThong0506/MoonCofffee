@@ -1,0 +1,10 @@
+.coffee-category-suggestions {
+  margin-top: clamp(2rem, 5vw, 4.5rem);
+}
+
+.coffee-category-suggestions .coffee-category-suggestions-title {
+  margin: 0 0 clamp(.75rem, 1.5vw, 1.25rem);
+  font-size: clamp(1.65rem, 3.2vw, 2.65rem);
+  line-height: 1.12;
+}
+

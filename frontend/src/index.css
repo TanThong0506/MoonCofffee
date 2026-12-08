@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Hide the tracks while leaving page, dialog and horizontal scrolling native. */
+:where(*) {
+  scrollbar-width: none;
+}
+
+:where(*)::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.animate-fadeIn, .action-dialog[open]) {
+    animation: interface-fade-in .18s ease-out both;
+  }
+}
+
+@keyframes interface-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 48rem) {
+  :where(.fixed.inset-0) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (width < 64rem) {
+  .workspace-drawer {
+    translate: -100% 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .workspace-drawer-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .workspace-drawer[data-open="true"],
+  .workspace-drawer-backdrop[data-open="true"] {
+    translate: 0;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .workspace-drawer {
+      transition: translate .25s cubic-bezier(.28,.08,.25,1), visibility 0s .25s;
+    }
+
+    .workspace-drawer-backdrop {
+      transition: opacity .22s ease, visibility 0s .22s;
+    }
+
+    .workspace-drawer[data-open="true"],
+    .workspace-drawer-backdrop[data-open="true"] {
+      transition-delay: 0s;
+    }
+  }
+}

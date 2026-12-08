@@ -1,0 +1,147 @@
+.moon-chat-panel {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.moon-chat-panel[data-open='true'] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.moon-chat-avatar {
+  display: grid;
+  flex: none;
+  width: 2.125rem;
+  height: 2.125rem;
+  place-items: center;
+  border: 1px solid #eed6aa38;
+  border-radius: 50%;
+  background: #eed6aa19;
+  color: #f4d49b;
+}
+
+.moon-chat-cup {
+  position: relative;
+  display: block;
+  width: 1.5rem;
+  height: 1.625rem;
+}
+
+.moon-chat-cup__saucer,
+.moon-chat-cup__handle,
+.moon-chat-cup__body,
+.moon-chat-cup__rim {
+  position: absolute;
+  display: block;
+}
+
+.moon-chat-cup__saucer {
+  inset: auto auto 2px 1px;
+  width: 20px;
+  height: 3px;
+  border-radius: 50%;
+  background: #c29a67;
+}
+
+.moon-chat-cup__handle {
+  inset: 12px 0 auto auto;
+  width: 8px;
+  height: 7px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.moon-chat-cup__body {
+  inset: 10px auto auto 3px;
+  display: grid;
+  width: 16px;
+  height: 12px;
+  place-items: center;
+  padding-top: 3px;
+  border-radius: 2px 2px 7px 7px;
+  background: linear-gradient(110deg, #ffefce, #dcb57b);
+}
+
+.moon-chat-cup__rim {
+  inset: 8px auto auto 3px;
+  width: 16px;
+  height: 6px;
+  border: 1.5px solid #f9dfae;
+  border-radius: 50%;
+  background: #76452a;
+}
+
+.moon-chat-cup__eyes {
+  width: 2px;
+  height: 2px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #50301f;
+  box-shadow: 4px 0 #50301f;
+}
+
+.moon-chat-cup__steam {
+  position: absolute;
+  inset: 1px auto auto 7px;
+  z-index: 1;
+  display: flex;
+  gap: 2px;
+}
+
+.moon-chat-cup__steam span {
+  width: 4px;
+  height: 7px;
+  border-left: 1.5px solid currentColor;
+  border-radius: 70% 0 0 40%;
+  opacity: .65;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .moon-chat-panel {
+    transform: translateY(10px) scale(.97);
+    transform-origin: bottom left;
+    transition: opacity 180ms ease-in, transform 180ms ease-in, visibility 0s linear 180ms;
+  }
+
+  .moon-chat-panel[data-open='true'] {
+    transform: translateY(0) scale(1);
+    transition: opacity 220ms ease-out, transform 300ms cubic-bezier(.2, .75, .3, 1), visibility 0s;
+  }
+
+  .moon-chat-panel[data-open='true'] .moon-chat-greeting {
+    animation: moon-chat-greeting-in 260ms ease-out 80ms both;
+  }
+
+  .moon-chat-trigger[aria-expanded='false'] .moon-chat-cup__steam span,
+  .moon-chat-panel[data-open='true'] .moon-chat-cup__steam span {
+    animation: moon-chat-steam 2.6s ease-out infinite;
+  }
+
+  .moon-chat-trigger[aria-expanded='false'] .moon-chat-cup__steam span:nth-child(2),
+  .moon-chat-panel[data-open='true'] .moon-chat-cup__steam span:nth-child(2) {
+    animation-delay: -1.3s;
+  }
+
+  .moon-chat-trigger[aria-expanded='false'] .moon-chat-cup__eyes,
+  .moon-chat-panel[data-open='true'] .moon-chat-cup__eyes {
+    animation: moon-chat-blink 6s infinite;
+  }
+}
+
+@keyframes moon-chat-steam {
+  0%, 100% { opacity: 0; transform: translateY(4px) scale(.75); }
+  30% { opacity: .8; }
+  85% { opacity: 0; transform: translate(2px, -4px) scale(1.15); }
+}
+
+@keyframes moon-chat-blink {
+  0%, 90%, 96%, 100% { transform: scaleY(1); }
+  93% { transform: scaleY(.2); }
+}
+
+@keyframes moon-chat-greeting-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

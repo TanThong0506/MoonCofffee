@@ -1,0 +1,49 @@
+.coffee-notice {
+  --notice-accent: #795334;
+  display: flex;
+  align-items: start;
+  gap: .65rem;
+  padding: .8rem 1rem;
+  border: 1px solid #e1c8aa;
+  border-radius: .95rem;
+  background: #fff8ed;
+  color: #412b20;
+  font-size: .875rem;
+  line-height: 1.55;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.coffee-notice[data-type='error'] { --notice-accent: #a04f3c; border-color: #deb2a2; }
+.coffee-notice[data-type='success'] { --notice-accent: #556b44; }
+.coffee-notice > svg { flex: none; margin-top: .14rem; color: var(--notice-accent); }
+.coffee-notice > button { display: grid; flex: none; min-width: 2rem; min-height: 2rem; place-items: center; border-radius: 50%; }
+.coffee-notice > button:hover { background: #f0e0cb; }
+.coffee-notice-floating { position: fixed; inset: max(4.5rem, env(safe-area-inset-top)) auto auto 50%; z-index: 1200; width: min(calc(100% - 2rem), 33rem); transform: translateX(-50%); box-shadow: 0 12px 32px #48281832; }
+
+.coffee-action-dialog {
+  border-color: #dfc5a8;
+  background: #fff8ed;
+  color: #412b20;
+}
+
+.coffee-action-dialog::backdrop { background: #302017a6; }
+.coffee-action-dialog p, .coffee-action-dialog label { color: #634a3b; }
+.coffee-action-dialog input, .coffee-action-dialog textarea, .coffee-action-dialog select, .coffee-action-dialog dl {
+  border-color: #e4cdb4;
+  background: #fffcf6;
+  color: #412b20;
+}
+
+.coffee-action-dialog button[type='button'] { border-color: #e4cdb4; }
+.coffee-action-dialog button[type='submit'] { background: #583927; color: #fff8ed; }
+.coffee-action-dialog button[type='submit']:hover { background: #754e35; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .coffee-notice, .coffee-action-dialog[open] { animation: coffee-notice-arrive .28s cubic-bezier(.2,.72,.25,1) both; }
+}
+
+@keyframes coffee-notice-arrive {
+  from { opacity: 0; translate: 0 -.6rem; scale: .98; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}

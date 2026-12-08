@@ -1,0 +1,145 @@
+.app-startup {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: #513829;
+  background: #faf6ee;
+  font: 600 .875rem system-ui, sans-serif;
+}
+
+body:has(#root > .app-startup) { margin: 0; }
+
+.coffee-page-loading {
+  min-height: calc(100dvh - var(--coffee-nav-height, 4rem));
+  background: transparent;
+}
+
+.coffee-page-loading[data-size='section'] {
+  min-height: min(22rem, 55dvh);
+}
+
+.coffee-pour {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: clamp(8rem, 21vw, 11.5rem);
+  aspect-ratio: 1;
+}
+.coffee-pour::before {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #fff0d7ee 8%, #f7e8ccb8 29%, #f4e2c054 49%, transparent 69%);
+}
+.coffee-pour span,
+.coffee-pour i { position: absolute; display: block; box-sizing: border-box; }
+
+.coffee-pour-cup {
+  z-index: 2;
+  top: 55%;
+  left: 20%;
+  width: 60%;
+  height: 33%;
+  border: 1px solid #947354;
+  border-radius: 10% 10% 43% 43% / 9% 9% 74% 74%;
+  background: linear-gradient(106deg, #fff1da 4%, #fdedcf 21%, #e4bb85 76%, #c89661 100%);
+  box-shadow: inset 0 -4px 8px #9c633740, 0 9px 15px -11px #41291bdb;
+}
+.coffee-pour-handle {
+  top: 59%;
+  left: 73%;
+  width: 20%;
+  height: 20%;
+  border: clamp(.24rem, 1vw, .5rem) solid #e3bd8c;
+  border-radius: 28% 55% 60% 34%;
+  transform: rotate(-12deg);
+  box-shadow: inset 0 0 0 1px #a37850, 0 0 0 1px #aa7e54;
+}
+.coffee-pour-surface {
+  z-index: 3;
+  overflow: hidden;
+  left: 20%;
+  top: 49%;
+  width: 60%;
+  height: 15%;
+  border: clamp(.17rem, .65vw, .29rem) solid #fff0d6;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 49% 69%, #9e5a31 13%, #66331e 59%, #482318);
+  box-shadow: 0 -1px 0 #8d6543, inset 0 3px 4px #392114ad;
+}
+.coffee-pour-surface::after {
+  content: '';
+  position: absolute;
+  inset: 31% 27%;
+  border: 1px solid #e3a564;
+  border-radius: 50%;
+  animation: coffee-pour-ripple 1.56s ease-out infinite;
+}
+.coffee-pour-stream {
+  z-index: 5;
+  left: 48.4%;
+  top: 5%;
+  width: 3.2%;
+  height: 52%;
+  border-radius: 40% 40% 34% 34%;
+  background: linear-gradient(90deg, #60331f, #c28148 49%, #713b22 73%);
+  mask-image: linear-gradient(transparent, #000 24%);
+  transform-origin: top center;
+  animation: coffee-pour-fall 1.56s cubic-bezier(.45,.02,.63,1) infinite;
+}
+.coffee-pour-steam {
+  z-index: 4;
+  inset: 12% 28% 40% 28%;
+}
+.coffee-pour-steam i {
+  inset: auto auto 0 32%;
+  width: 22%;
+  height: 58%;
+  filter: blur(.45px) drop-shadow(0 0 1px #79543990);
+  opacity: 0;
+  animation: coffee-pour-vapour 1.56s infinite;
+}
+.coffee-pour-steam i::before,
+.coffee-pour-steam i::after {
+  content: '';
+  position: absolute;
+  inset: 44% 0 0 18%;
+  border-left: .15rem solid #fff6e5;
+  border-radius: 50%;
+  transform: rotate(17deg);
+}
+.coffee-pour-steam i::after {
+  inset: 0 22% 43% 0;
+  border-left: 0;
+  border-right: .15rem solid #ffedd2;
+  transform: rotate(14deg);
+}
+.coffee-pour-steam i:first-child { left: 9%; height: 42%; animation-delay: .18s; }
+.coffee-pour-steam i:last-child { left: 63%; height: 48%; animation-delay: .08s; }
+
+@keyframes coffee-pour-fall {
+  0% { opacity: 0; transform: scaleY(.05); }
+  14%, 49% { opacity: 1; transform: scaleY(1); }
+  64%, 100% { opacity: 0; transform: translateY(75%) scaleY(.12); }
+}
+@keyframes coffee-pour-ripple {
+  0%, 9% { opacity: 0; transform: scale(.12); }
+  21% { opacity: .8; }
+  56%, 100% { opacity: 0; transform: scale(2.3); }
+}
+@keyframes coffee-pour-vapour {
+  0%, 21% { opacity: 0; transform: translateY(13%) scale(.65); }
+  49% { opacity: .95; }
+  83% { opacity: .28; }
+  100% { opacity: 0; transform: translate(55%, -120%) scale(1.6) rotate(-18deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coffee-pour span, .coffee-pour-steam i,
+  .coffee-pour-surface::after { animation: none; }
+  .coffee-pour-stream { opacity: .8; }
+  .coffee-pour-steam i { opacity: .45; transform: translateY(-38%); }
+}

@@ -1,0 +1,47 @@
+.auth-otp {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  color: var(--workspace-ink, var(--coffee-ink, #312219));
+}
+
+.auth-otp legend {
+  margin-bottom: .4rem;
+  padding: 0;
+  font-size: .85rem;
+  font-weight: 650;
+}
+
+.auth-otp-digits {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(.3rem, 2vw, .65rem);
+}
+
+.auth-otp-digits input {
+  width: 100%;
+  min-width: 0;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid #dccab5;
+  border-radius: .7rem;
+  background: #fffdf9;
+  color: inherit;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.auth-otp-digits input[aria-invalid='true'] { border-color: #bb5359; }
+.auth-otp-digits input:focus {
+  border-color: #966637;
+  outline: none;
+  box-shadow: inset 0 0 0 1px #966637;
+}
+.auth-otp:disabled .auth-otp-digits { opacity: .65; }
+.auth-otp-time {
+  margin: .45rem 0 0;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}

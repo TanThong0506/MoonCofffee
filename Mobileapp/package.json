@@ -1,0 +1,17 @@
+{
+  "name": "moon-coffee-mobile",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start:coffee": "npm run start -w moon-coffee",
+    "start:staff": "npm run start -w moon-staff",
+    "start:manager": "npm run start -w moon-manager",
+    "test": "node --test packages/common/test/*.test.mjs"
+  }
+}

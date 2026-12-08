@@ -1,0 +1,80 @@
+.coffee-area-deck-title {
+  margin-bottom: .65rem;
+  color: #392519;
+  font: 650 clamp(1.75rem, 4vw, 3rem)/1.18 var(--coffee-serif, 'Lora', Georgia, serif);
+}
+
+.coffee-area-deck {
+  --area-deck-width: 63%;
+  --area-deck-ratio: 16 / 10;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding-block: .75rem 1rem;
+  overflow: clip;
+}
+.coffee-area-deck[data-single="true"] { --area-deck-width: min(100%, 48rem); }
+.coffee-area-deck::before {
+  display: block;
+  width: var(--area-deck-width);
+  aspect-ratio: var(--area-deck-ratio);
+  content: '';
+}
+.coffee-area-deck-slide {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.coffee-area-deck-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  width: var(--area-deck-width);
+  aspect-ratio: var(--area-deck-ratio);
+  align-items: end;
+  overflow: hidden;
+  border: 1px solid #ae8a64;
+  border-radius: clamp(.75rem, 2vw, 1.45rem);
+  background: #63432b;
+  color: #fff7e9;
+  text-align: start;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.coffee-area-deck-card[data-current="true"] {
+  box-shadow: 0 .7rem 1.4rem #3d261a38;
+  cursor: default;
+}
+.coffee-area-deck-card:focus-visible { outline: 3px solid #b8874e; outline-offset: -4px; }
+.coffee-area-deck-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.coffee-area-deck-card[data-current="false"] img { filter: saturate(.72); }
+.coffee-area-deck-copy {
+  position: relative;
+  display: grid;
+  gap: .3rem;
+  padding: clamp(.7rem, 2.2vw, 1.45rem);
+  background: linear-gradient(0deg, #20140cf0, #20140c00);
+  overflow-wrap: anywhere;
+}
+.coffee-area-deck-card[data-current="false"] .coffee-area-deck-copy { visibility: hidden; }
+.coffee-area-deck-copy strong { font: 650 clamp(1.12rem, 3vw, 2.2rem)/1.15 var(--coffee-serif, 'Lora', Georgia, serif); }
+.coffee-area-deck-copy > span {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: clamp(.75rem, 1.35vw, .95rem);
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media (max-width: 42rem) {
+  .coffee-area-deck { --area-deck-width: 66%; --area-deck-ratio: 4 / 5; }
+}

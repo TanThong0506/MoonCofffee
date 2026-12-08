@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+.npm-mobile-cache/
+.env
+.env.local
+dist/
+android/
+ios/
+*.tgz

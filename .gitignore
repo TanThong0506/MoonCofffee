@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+
+# Generated dependencies and build output
+**/node_modules/
+**/target/
+**/dist/
+**/.tmp-word-*/
+
+# Local database backups and runtime logs
+.db-backups/
+*.log

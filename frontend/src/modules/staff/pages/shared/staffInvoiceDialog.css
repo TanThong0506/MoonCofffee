@@ -1,0 +1,43 @@
+@media print {
+  body:has(> .staff-invoice-dialog[open]) > :not(.staff-invoice-dialog) {
+    display: none !important;
+  }
+
+  .staff-invoice-dialog[open] {
+    color-scheme: light;
+    position: static;
+    width: 100%;
+    max-width: 148mm;
+    max-height: none;
+    overflow: visible;
+    margin: 0 auto;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .staff-invoice-dialog::backdrop {
+    background: transparent;
+  }
+
+  .staff-invoice-dialog,
+  .staff-invoice-dialog * {
+    color: #111 !important;
+    background: transparent !important;
+    border-color: #ddd !important;
+  }
+
+  .staff-invoice-layout,
+  .staff-invoice-content {
+    display: block;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .staff-invoice-controls {
+    display: none !important;
+  }
+
+  .staff-invoice-dialog li {
+    break-inside: avoid;
+  }
+}
