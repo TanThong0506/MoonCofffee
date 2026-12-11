@@ -1078,30 +1078,36 @@ const ProductManagementPage = () => {
                       </td>
 
                       <td className="p-4 pr-6 text-right">
-                        <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition">
+                        <div className="flex justify-end gap-2 opacity-100">
                           {viewMode === 'ACTIVE' ? (
                             <>
                               <button
+                                type="button"
                                 onClick={() => handleOpenView(prod)}
                                 className="p-2 bg-slate-800 hover:bg-blue-500/20 text-slate-400 hover:text-blue-400 rounded-lg transition cursor-pointer"
                                 title="Xem chi tiết"
+                                aria-label={`Xem chi tiết ${prod.name}`}
                               >
                                 <Eye size={16} />
                               </button>
                               <button
+                                type="button"
                                 onClick={() => handleOpenEdit(prod)}
                                 className="p-2 bg-slate-800 hover:bg-amber-500/20 text-slate-400 hover:text-amber-400 rounded-lg transition cursor-pointer"
                                 title="Chỉnh sửa"
+                                aria-label={`Chỉnh sửa ${prod.name}`}
                               >
                                 <Edit size={16} />
                               </button>
                               <button
+                                type="button"
                                 onClick={() => {
                                   setProductToDelete(prod);
                                   setIsDeleteOpen(true);
                                 }}
                                 className="p-2 bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 rounded-lg transition cursor-pointer"
                                 title="Xóa vào thùng rác"
+                                aria-label={`Xóa ${prod.name} vào thùng rác`}
                               >
                                 <Trash2 size={16} />
                               </button>

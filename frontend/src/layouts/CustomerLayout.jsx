@@ -18,6 +18,7 @@ import NotFoundForbiddenPage from '../pages/NotFoundForbiddenPage';
 import { readStompMessage } from '../api/stompClient';
 import { useOrderWebSocket } from '../modules/customer/pages/order/hooks/useOrderWebSocket';
 import { useCheckedInTables } from '../modules/customer/pages/order/hooks/useCheckedInTables';
+import { MOBILE_APP_DOWNLOADS } from '../config/mobileAppDownloads';
 
 const CustomerLayout = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -468,6 +469,13 @@ const CustomerLayout = () => {
             <p className="text-xs text-[#E3CC9A]/80 leading-relaxed">
               Ứng dụng công nghệ trải nghiệm cà phê thông minh hàng đầu.
             </p>
+            {isHome && <a
+              href={MOBILE_APP_DOWNLOADS.customer}
+              className="inline-flex text-xs font-semibold text-[#C6A15B] underline underline-offset-4 transition-colors hover:text-white"
+              aria-label="Tải ứng dụng MoonCoffee cho Android"
+            >
+              Tải app để nhận nhiều tiện lợi
+            </a>}
           </div>
         </div>
 

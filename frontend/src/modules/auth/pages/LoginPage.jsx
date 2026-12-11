@@ -8,6 +8,7 @@ import { AuthFieldError, readAuthError, readAuthSuccess, useAuthFieldErrors } fr
 import OtpInput from '../OtpInput';
 import { readOtpDeadline, useOtpSeconds } from '../otpCountdown';
 import NotFoundForbiddenPage from '../../../pages/NotFoundForbiddenPage';
+import { MOBILE_APP_DOWNLOADS } from '../../../config/mobileAppDownloads';
 import { readLoginSession, saveLoginSession } from '../authSession';
 import { loginPortalError, portalForRole, portalMismatchMessage, workspaceHome } from '../portalAccess';
 import {
@@ -259,6 +260,14 @@ const LoginPage = ({ portal }) => {
           </form>
         )}
       </section>
+
+      {mode === 'LOGIN' && <a
+        href={portal === 'STAFF' ? MOBILE_APP_DOWNLOADS.staff : MOBILE_APP_DOWNLOADS.management}
+        className="mt-4 text-center text-sm font-semibold text-[var(--workspace-ink)] underline underline-offset-4 transition-opacity hover:opacity-75"
+        aria-label={`Tải ứng dụng ${portal === 'STAFF' ? 'MoonStaff' : 'MoonManager'} cho Android`}
+      >
+        Tải app để nhận nhiều tiện lợi
+      </a>}
 
       {/* POP-UP CỬA SỔ THÔNG BÁO (MODAL) */}
       {modal.isOpen && <ActionNotice {...modal} noticeKey={modal} floating onClose={closeModal} />}
